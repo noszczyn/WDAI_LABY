@@ -1,0 +1,43 @@
+### 1. Rejestracja nowego użytkownika -> 201 Created
+POST http://localhost:3003/api/register
+Content-Type: application/json
+
+{
+  "email": "kacper@test.pl",
+  "password": "Haslo123!"
+}
+
+### 2. Rejestracja bez hasła (test walidacji) -> 400 Bad Request
+POST http://localhost:3003/api/register
+Content-Type: application/json
+
+{
+  "email": "kacper@test.pl"
+}
+
+### 3. Logowanie poprawnymi danymi -> 200 OK (skopiuj zwrócony token!)
+POST http://localhost:3003/api/login
+Content-Type: application/json
+
+{
+  "email": "kacper@test.pl",
+  "password": "Haslo123!"
+}
+
+### 4. Logowanie błędnym hasłem -> 401 Unauthorized
+POST http://localhost:3003/api/login
+Content-Type: application/json
+
+{
+  "email": "kacper@test.pl",
+  "password": "ZleHaslo"
+}
+
+### 5. Logowanie nieistniejącym mailem -> 404 Not Found
+POST http://localhost:3003/api/login
+Content-Type: application/json
+
+{
+  "email": "nikt@test.pl",
+  "password": "Haslo123!"
+}

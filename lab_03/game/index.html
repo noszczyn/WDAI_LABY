@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <title>Flappy Bird</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="game">
+    <canvas id="canvas" width="288" height="512"></canvas>
+
+    <div id="gameover">
+      <img src="assets/UI/gameover.png" alt="Game Over">
+      <p>Twój wynik: <span id="current-score">0</span></p>
+      <p>Najlepszy wynik: <span id="best-score">0</span></p>
+      <p>Poprzednia gra: <span id="prev-score">-</span></p>
+      <p>Top 5:</p>
+      <ol id="top5"></ol>
+      <button id="restart">Zagraj ponownie</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

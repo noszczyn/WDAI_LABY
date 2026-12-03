@@ -1,0 +1,32 @@
+@token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEsImVtYWlsIjoia2FjcGVyQHRlc3QucGwiLCJpYXQiOjE3OTYzMDc5NTcsImV4cCI6MTc5NjMxMTU1N30.oAJIKlnvlsnPWukMP6haSDXBUModMlEDS07E07gevCI
+
+### 1. Próba dodania książki BEZ tokena -> powinno zwrócić 401
+POST http://localhost:3001/api/books
+Content-Type: application/json
+
+{
+  "title": "Nieautoryzowana książka",
+  "author": "Anonim",
+  "year": 2026
+}
+
+### 2. Dodaj książkę Z tokenem -> 201 Created (zapamiętaj zwrócone id!)
+POST http://localhost:3001/api/books
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "title": "Diuna",
+  "author": "Frank Herbert",
+  "year": 1965
+}
+
+### 3. Pobierz wszystkie książki (publiczne, bez tokena) -> 200 OK
+GET http://localhost:3001/api/books
+
+### 4. Pobierz książkę po ID (podmień 1 na faktyczne ID z kroku 2) -> 200 OK
+GET http://localhost:3001/api/books/1
+
+### 5. Usuń książkę (odpal dopiero PO przetestowaniu orders-service!) -> 200 OK
+DELETE http://localhost:3001/api/books/1
+Authorization: Bearer {{token}}

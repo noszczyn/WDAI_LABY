@@ -1,0 +1,49 @@
+@token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEsImVtYWlsIjoia2FjcGVyQHRlc3QucGwiLCJpYXQiOjE3OTYzMDc5NTcsImV4cCI6MTc5NjMxMTU1N30.oAJIKlnvlsnPWukMP6haSDXBUModMlEDS07E07gevCI
+
+### 1. Dodaj zamówienie BEZ tokena -> powinno zwrócić 401
+POST http://localhost:3002/api/orders
+Content-Type: application/json
+
+{
+  "userId": 1,
+  "bookId": 1,
+  "quantity": 2
+}
+
+### 2. Dodaj zamówienie dla ISTNIEJĄCEJ książki -> 201 Created (zapamiętaj id zamówienia!)
+POST http://localhost:3002/api/orders
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "userId": 1,
+  "bookId": 1,
+  "quantity": 2
+}
+
+### 3. Dodaj zamówienie dla NIEISTNIEJĄCEJ książki -> 404 Not Found
+POST http://localhost:3002/api/orders
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "userId": 1,
+  "bookId": 9999,
+  "quantity": 1
+}
+
+### 4. Pobierz wszystkie zamówienia użytkownika o userId = 1 -> 200 OK
+GET http://localhost:3002/api/orders/1
+
+### 5. Zmień liczbę sztuk w zamówieniu (podmień 1 na id zamówienia z kroku 2) -> 200 OK
+PATCH http://localhost:3002/api/orders/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "quantity": 5
+}
+
+### 6. Usuń zamówienie (podmień 1 na id zamówienia z kroku 2) -> 200 OK
+DELETE http://localhost:3002/api/orders/1
+Authorization: Bearer {{token}}
