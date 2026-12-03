@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>api zadanko</title>
+</head>
+<body>
+    <div class="toolbar">
+        <input type="text" id="filterInput" placeholder="Filtruj po tytule lub opisie..." />
+        <select id="sortSelect">
+        <option value="original">Oryginalna kolejność</option>
+        <option value="asc">Rosnąco</option>
+        <option value="desc">Malejąco</option>
+        </select>
+    </div>
+
+    <table>
+        <thead>
+        <tr>
+            <th>Zdjęcie</th>
+            <th>Tytuł</th>
+            <th>Opis</th>
+        </tr>
+        </thead>
+        <tbody id="productsBody"></tbody>
+    </table>
+    <script src="script.js"></script>
+</body>
+</html>
